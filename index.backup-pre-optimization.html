@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriele Giachino — Graphic Designer & Illustratore</title>
+<meta name="description" content="Portfolio di Gabriele Giachino, graphic designer e illustratore: personaggi, mondi e sistemi visivi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ========== COLORI E FONT: modifica qui ========== */
+:root{
+  --bg:#fffdf7; --ink:#14122b; --muted:#5d5a78;
+  --c1:#e933e5;   /* rosa Anemone */
+  --c2:#5b4bff;   /* viola */
+  --c3:#c6ff3d;   /* lime */
+  --c4:#ffd23f;   /* giallo */
+  --radius:22px;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1200px,92%);margin-inline:auto}
+section{padding:clamp(64px,10vw,120px) 0}
+h1,h2,h3{font-family:var(--display);line-height:1.02;letter-spacing:-.02em}
+h2{font-size:clamp(2.2rem,6vw,4.5rem);font-weight:800;margin-bottom:32px}
+
+/* NAVBAR */
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(255, 255, 255, 0.85);backdrop-filter:blur(12px);border-bottom:2px solid var(--ink)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none}
+.logo span{color:var(--c1)}
+.links{display:flex;gap:28px;list-style:none;padding:0}
+.links a{text-decoration:none;font-weight:500}
+.links a:hover{color:var(--c2)}
+.burger{display:none;background:none;border:2px solid var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:center;padding-top:110px;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 85% 20%,var(--c1) 0,transparent 38%),radial-gradient(circle at 10% 90%,var(--c3) 0,transparent 35%),radial-gradient(circle at 70% 85%,var(--c2) 0,transparent 40%),var(--bg)}
+.hero .tag{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:6px 16px;font-weight:700;font-size:.9rem;margin-bottom:20px}
+.hero h1{font-size:clamp(3.6rem,15vw,12rem);font-weight:800}
+.hero p{max-width:560px;font-size:clamp(1.05rem,2vw,1.35rem);margin:24px 0 32px}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:14px 28px;border-radius:99px;text-decoration:none;font-weight:700;border:2px solid var(--ink);transition:.2s}
+.btn:hover{background:var(--c3);color:var(--ink);transform:translateY(-3px)}
+.btn.alt{background:transparent;color:var(--ink);margin-left:8px}
+
+/* FILTRI + GRIGLIA PROGETTI */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.filters button{font:inherit;font-weight:700;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:8px 20px;cursor:pointer;transition:.2s}
+.filters button:hover,.filters button.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:28px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;transition:.25s;box-shadow:6px 6px 0 var(--ink)}
+.card:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--c1)}
+.card img{aspect-ratio:16/10;width:100%;object-fit:cover;border-bottom:2px solid var(--ink)}
+.card div{padding:18px 22px 22px}
+.card small{color:var(--c2);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
+.card h3{font-size:1.7rem;margin:4px 0 6px}
+.card p{color:var(--muted);font-size:.95rem}
+.card.hide{display:none}
+
+/* ALTRE ILLUSTRAZIONI */
+.illus{background:var(--ink);color:#cfff60}
+.illus .masonry{columns:3 280px;column-gap:20px}
+.illus img{border-radius:16px;margin-bottom:20px;width:100%;cursor:zoom-in;transition:.25s}
+.illus img:hover{transform:scale(1.02) rotate(-.6deg)}
+
+/* CHI SONO */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,80px);align-items:start}
+.about img{border-radius:var(--radius);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--c3);width:100%}
+.about h3{font-size:1.3rem;margin:26px 0 4px}
+.about p{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{border:2px solid var(--ink);border-radius:99px;padding:4px 14px;font-weight:700;font-size:.9rem;background:var(--c4)}
+
+/* CONTATTI */
+.contact{background:var(--c2);color:#fff;text-align:center}
+.contact h2{font-size:clamp(3rem,12vw,9rem)}
+.contact a.mail{font-family:var(--display);font-size:clamp(1.2rem,4vw,2.4rem);font-weight:800;text-decoration:none;border-bottom:4px solid var(--c3)}
+.contact p{margin-top:16px;opacity:.9}
+footer{padding:22px 0;text-align:center;font-size:.85rem;color:var(--muted)}
+
+/* MODALE PROGETTO / LIGHTBOX */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(20,18,43,.92);display:none;overflow-y:auto;padding:clamp(16px,4vw,48px)}
+.modal.open{display:block}
+.modal .inner{max-width:1100px;margin:auto;background:var(--bg);border-radius:var(--radius);padding:clamp(20px,4vw,48px)}
+.modal h3{font-size:clamp(2rem,5vw,3.4rem)}
+.modal .meta{color:var(--c2);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
+.modal .desc{max-width:720px;margin:14px 0 28px}
+.modal .shots{display:grid;gap:18px}
+.modal .shots img{border-radius:14px;width:100%;border:2px solid var(--ink)}
+.close{position:fixed;top:16px;right:16px;z-index:110;background:var(--c3);border:2px solid var(--ink);border-radius:50%;width:46px;height:46px;font-size:1.3rem;font-weight:700;cursor:pointer}
+.lightbox img{max-width:100%;max-height:92vh;margin:auto;border-radius:14px}
+.lightbox{display:none;position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+
+/* RESPONSIVE */
+@media(max-width:760px){
+  .burger{display:block}
+  .links{position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:2px solid var(--ink);display:none}
+  .links.open{display:flex}
+  .links a{display:block;padding:16px 4%;border-top:1px solid #0001}
+  .about{grid-template-columns:1fr}
+  .btn.alt{margin:12px 0 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="#top">Gabriele<span>.</span>Giachino</a>
+    <button class="burger" id="burger" aria-label="Apri menu">Menu</button>
+    <ul class="links" id="links">
+      <li><a href="#progetti">Progetti</a></li>
+      <li><a href="#illustrazioni">Illustrazioni</a></li>
+      <li><a href="#chi-sono">Chi sono</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="tag">Graphic design · Illustrazione</span>
+      <h1>Portfolio</h1>
+      <p>Ciaooo! Sono Gabriele. Do vita a personaggi, mondi e sistemi visivi pensati per connettere persone e raccontare storie.</p>
+      <a class="btn" href="#progetti">Guarda i progetti</a>
+      <a class="btn alt" href="#contatti">Scrivimi</a>
+    </div>
+  </section>
+
+  <!-- PROGETTI -->
+  <section id="progetti">
+    <div class="wrap">
+      <h2>Progetti</h2>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- ALTRE ILLUSTRAZIONI -->
+  <section class="illus" id="illustrazioni">
+    <div class="wrap">
+      <h2>Illustrazioni</h2>
+      <div class="masonry" id="masonry"></div>
+    </div>
+  </section>
+
+  <!-- CHI SONO -->
+  <section id="chi-sono">
+    <div class="wrap about">
+      <img src="img/Gabriele Gichino foto profilo.png" alt="Ritratto di Gabriele Giachino">
+      <div>
+        <h2>Chi sono</h2>
+        <p>Sono un designer grafico e illustratore. Mi piace trasformare idee astratte in personaggi, mondi e sistemi visivi coerenti, guidati da colore e forma.</p>
+        <h3>Educazione</h3>
+        <p>IAAD Communication Design — Torino</p>
+        <h3>Esperienze</h3>
+        <p>Lastra Gallery — Alba</p>
+        <h3>Programmi</h3>
+        <div class="chips"><span>Illustrator</span><span>Photoshop</span><span>Premiere</span><span>InDesign</span><span>Figma</span><span>Procreate</span></div>
+        <!-- Controlla che i programmi siano quelli giusti: nel PDF sono solo icone -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATTI -->
+  <section class="contact" id="contatti">
+    <div class="wrap">
+      <h2>Grazie!</h2>
+      <a class="mail" href="mailto:giachino.gabri@icolud.com">giachino.gabri@icloud.com</a>
+      <p>  <a href="tel:+393383506289">+39 338 350 6289</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Gabriele Giachino</footer>
+
+<!-- Modale progetto e lightbox -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Dettaglio progetto">
+  <button class="close" id="closeModal" aria-label="Chiudi">✕</button>
+  <div class="inner" id="modalInner"></div>
+</div>
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script>
+/* ========== I TUOI PROGETTI: modifica qui ==========
+   Per aggiungerne uno: copia un blocco, cambia i testi e inserisci le immagini nella cartella img/ */
+const projects = [
+  { id:'cromototem', title:'Cromototem', cat:'Illustrazione',
+    short:'Personaggi coordinati che rappresentano le emozioni.',
+    desc:'Un\'esplorazione visiva libera e personale per dare forma a ciò che è intangibile: concetti astratti come le emozioni diventano un sistema di personaggi e ambientazioni coerenti, guidato unicamente da colore e forma.',
+    cover:'img/Screen_card/Cromototem_screen.png', images:['img/Cromototem.img/Rana.png','img/Cromototem.img/Gufo.png','img/Cromototem.img/drago.png','img/Cromototem.img/crotalo.png','img/Cromototem.img/Polpo.png','img/Cromototem.img/Zombie.png','img/Cromototem.img/yoga.png'] },
+  { id:'click', title:'Molecola — Click!', cat:'Branding',
+    short:'Lattine illustrate e magnetiche che combaciano tra loro.',
+    desc:'Progetto di comunicazione per Molecola, una limited edition di lattine magnetiche con illustrazioni pop progettate per combaciare una volta attaccate. Il design dei personaggi è modulare e l\'interazione magnetica trasforma il packaging in un elemento ludico, riflettendo sull\'unione tra le persone.',
+    cover:'img/Screen_card/Molecola_screen.png', images:['img/Molecola/Molecola_1.png','img/Molecola/Molecola_2.png','img/Molecola/Molecola_3.png'] },
+  { id:'cicle', title:'cicle. Il gioco della vita', cat:'Visual storytelling',
+    short:'Un videogioco distopico che intrappola in un\'illusione di successo.',
+    desc:'I giocatori personalizzano il proprio avatar "Dotty" per vivere la vita dei sogni, protetti da ogni conseguenza reale ma prigionieri di un\'apparenza. Un\'AI analizza sogni e ambizioni per generare livelli senza fine. Una critica al mito contemporaneo del successo e alla gratificazione artificiale.',
+    cover:'img/Screen_card/Cicle_screen.png', images:['img/Cicle/Cicle_1.png','img/Cicle/Cicle_2.png','img/Cicle/Cicle_3.png','img/Cicle/Cicle_4.png','img/Cicle/Cicle_5.png'] },
+  { id:'ger', title:'GER — Get Every Road', cat:'Branding',
+    short:'Zaini tecnologici con airbag e GPS per il trail running.',
+    desc:'Brand di zaini e attrezzatura outdoor per il trail running, pensati per dare sostegno e sicurezza tramite airbag e GPS integrati. Un\'identità riconoscibile, senza colori, affidata solo al potere comunicativo delle forme. GER è l\'acronimo del payoff "Get Every Road".',
+    cover:'img/Screen_card/Ger_screen.png', images:['img/GER/Ger_1.png','img/GER/Ger_2.png','img/GER/Ger_3.png','img/GER/Ger_4.png','img/GER/Ger_5.png','img/GER/Ger_6.png','img/GER/Ger_7.png'] },
+  { id:'Taglieri & bicchieri', title:'Taglieri & bicchieri', cat:'Branding',
+    short:'Locale nel cuore di Alba.',
+    desc:'Progettazione del logo, che nasce dalla calligrafia della madre della proprietaria. Da qui nasce l\'idea della "merenda sinoira" tradizione gastronomica tipica del Piemonte che consiste in un pasto pomeridiano abbondante, pensato per sostituire la cena.',
+    cover:'img/Screen_card/T&B_screen.png', images:['img/T&B/T&B_1.png','img/T&B/T&B_2.png','img/T&B/T&B_3.png'] },
+    { id:'anemone', title:'Centro Anemone', cat:'Branding',
+    short:'Un hub culturale dedicato a cultura, eventi e intrattenimento.',
+    desc:'L\'identità visiva nasce dalla forma di un fiore e dal colore rosa, per creare uno spazio ispirato alla psichedelia dove staccare dalla routine e stimolare i sensi con installazioni visive e sonore.',
+    cover:'img/Screen_card/Anemone_screen.png', images:['img/Anemone/Anemone_1.png','img/Anemone/Anemone_2.png','img/Anemone/Anemone_3.png','img/Anemone/Anemone_4.png','img/Anemone/Anemone_5.png'] }
+];
+const illustrations = ['img/Cromototem.img/Rana.png','img/Cromototem.img/Gufo.png','img/Cromototem.img/drago.png','img/Cromototem.img/crotalo.png','img/Cromototem.img/Polpo.png','img/Cromototem.img/Zombie.png','img/Cromototem.img/yoga.png'];
+
+/* ========== CODICE (di norma non serve toccarlo) ========== */
+const $ = id => document.getElementById(id);
+const grid=$('grid'), filters=$('filters'), modal=$('modal'), inner=$('modalInner'), lb=$('lightbox');
+
+// Filtri
+['Tutti',...new Set(projects.map(p=>p.cat))].forEach((c,i)=>{
+  const b=document.createElement('button');
+  b.textContent=c; if(!i) b.className='on';
+  b.onclick=()=>{
+    filters.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    grid.querySelectorAll('.card').forEach(card=>card.classList.toggle('hide',c!=='Tutti'&&card.dataset.cat!==c));
+  };
+  filters.append(b);
+});
+
+// Card progetti
+projects.forEach(p=>{
+  const el=document.createElement('button');
+  el.className='card'; el.dataset.cat=p.cat;
+  el.innerHTML=`<img src="${p.cover}" alt="Copertina ${p.title}" loading="lazy"><div><small>${p.cat}</small><h3>${p.title}</h3><p>${p.short}</p></div>`;
+  el.onclick=()=>openProject(p);
+  grid.append(el);
+});
+
+function openProject(p){
+  inner.innerHTML=`<span class="meta">${p.cat}</span><h3>${p.title}</h3><p class="desc">${p.desc}</p><div class="shots">${p.images.map(src=>`<img src="${src}" alt="${p.title}" loading="lazy">`).join('')}</div>`;
+  modal.classList.add('open'); modal.scrollTop=0; document.body.style.overflow='hidden';
+}
+function closeModal(){ modal.classList.remove('open'); document.body.style.overflow=''; }
+$('closeModal').onclick=closeModal;
+modal.addEventListener('click',e=>{ if(e.target===modal) closeModal(); });
+
+// Illustrazioni + lightbox
+illustrations.forEach(src=>{
+  const i=document.createElement('img');
+  i.src=src; i.alt='Illustrazione'; i.loading='lazy';
+  i.onclick=()=>openLightbox(i.src, i.alt);
+  $('masonry').append(i);
+});
+function openLightbox(src, alt){
+  const image=lb.querySelector('img');
+  image.src=src; image.alt=alt;
+  lb.classList.add('open');
+}
+inner.addEventListener('click',e=>{
+  if(e.target instanceof HTMLImageElement) openLightbox(e.target.src, e.target.alt);
+});
+lb.onclick=()=>lb.classList.remove('open');
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ lb.classList.remove('open'); closeModal(); } });
+
+// Menu mobile
+$('burger').onclick=()=>$('links').classList.toggle('open');
+$('links').onclick=e=>{ if(e.target.tagName==='A') $('links').classList.remove('open'); };
+$('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
